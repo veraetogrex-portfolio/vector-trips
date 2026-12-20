@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T87 VECTOR Bag Claim — Trips, Baggage, Bag details, Live tracking</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the whole bag-claim app from ../, on the light substrate of the brief */
+  #stage{background:#E2E2E2}
+  #stage .bc{position:absolute;left:0;top:0}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}
+  #li-cursor.down svg{transform:scale(1.3)}
+  #li-cursor{filter:drop-shadow(0 4px 10px rgba(32,32,39,.35))}
+  .li-ripple{display:none}
+</style>
+</head>
+<body>
+<div id="stage" data-title="T87 VECTOR Bag Claim" data-url="veraetogrex-portfolio.github.io/vector-trips/bag-claim">
+<section class="bc" aria-label="VECTOR Trips" data-live>
+<div class="bc-shell">
+<aside class="bc-side">
+<div class="bc-brand"><span class="bc-logo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="7" width="13" height="13" rx="2.5"></rect><path d="M9.5 7V4.5h5V7M9 11v5M15 11v5"></path></svg></span><span><b>VECTOR</b><i>Trips</i></span></div>
+<button class="bc-new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>Find a flight</button>
+<nav class="bc-nav" aria-label="Sections">
+<a class="bc-nav-b" href="#trips" data-nav="trips" aria-current="page"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h16"></path><path d="M10.5 13.5 4.5 11l1.4-1.4 6.6.9 3.8-4.2a1.7 1.7 0 0 1 2.4 2.4l-4.2 3.8.9 6.6-1.4 1.4-2.5-6z"></path></svg><span>Trips</span><em>2 upcoming</em></a>
+<a class="bc-nav-b" href="#baggage" data-nav="baggage"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="7" width="13" height="13" rx="2.5"></rect><path d="M9.5 7V4.5h5V7M9 11v5M15 11v5"></path></svg><span>Baggage</span><em>1 bag</em></a>
+<a class="bc-nav-b" href="#details" data-nav="details"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V5a1.5 1.5 0 0 1 1.5-1.5h7.5l8 8a1.5 1.5 0 0 1 0 2.1l-6.4 6.4a1.5 1.5 0 0 1-2.1 0z"></path><circle cx="8" cy="8" r="1.5"></circle></svg><span>Bag details</span><em>BG418</em></a>
+<a class="bc-nav-b" href="#live" data-nav="live"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"></path></svg><span>Live tracking</span><em>Live</em></a>
+</nav>
+<div class="bc-side-sec">
+<p class="bc-side-h">Your trips</p>
+<ol class="bc-saved"><li><span><b>Westhaven → Northport</b><small>Today · arrived</small></span><em>V218</em></li><li><span><b>Northport → Port Alder</b><small>Fri, Dec 25 · 07:50</small></span><em>V402</em></li><li><span><b>Port Alder → Northport</b><small>Mon, Dec 28 · 19:10</small></span><em>V403</em></li></ol>
+</div>
+<div class="bc-pass bc-meetc">
+<span class="bc-pass-h"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Meeting you</span>
+<span class="bc-meet-who"><img class="bc-ava" src="../assets/alex.jpg" alt="Alex Park" draggable="false"><span><b>Alex Park</b><small>Arrivals · Hall B</small></span></span>
+<small>Waiting since 18:30 · car park P2</small>
+</div>
+<div class="bc-side-foot">
+<span class="bc-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17h.01"></path></svg><span>Lost &amp; delayed bags</span></span>
+<span class="bc-quick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path></svg><span>Settings</span></span>
+</div>
+</aside>
+<main class="bc-main">
+<header class="bc-top">
+<span class="bc-chip is-route"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5 4 11l1.5-1.5 7 1 4-4.5a1.8 1.8 0 0 1 2.5 2.5l-4.5 4 1 7L14 21l-2.5-6.5L8 18v2.5L6.5 21 5 17.5 1.5 16 3 14.5h2.5z"></path></svg><b>V218</b> · Westhaven → Northport</span>
+<span class="bc-chip is-ok"><i class="bc-dot"></i><b>Arrived</b> · 18:24</span>
+<span class="bc-chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.5V4.5A1 1 0 0 1 6 3.5h9a1 1 0 0 1 1 1v16M3 20.5h18M12.5 12h.01"></path></svg><b>Terminal 2</b> · Hall B</span>
+<span class="bc-time"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg><span data-now>Sun, Dec 20 · 18:41</span></span>
+<button class="bc-bell" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><i></i></button>
+<span class="bc-me"><img class="bc-ava" src="../assets/mina.jpg" alt="Mina Park" draggable="false"><span><b>Mina Park</b><i>1 bag tracked</i></span></span>
+</header>
+<div class="bc-views">
+<section class="bc-view bc-trips" aria-label="Trips" data-v="trips" data-state="live">
+<div class="bc-vh"><div><h1>Trips</h1><p>Westhaven → Northport · Sun, Dec 20 · 1 checked bag</p></div><span class="bc-ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>Add to calendar</span><span class="bc-ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="18.5" r="2.5"></circle><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4"></path></svg>Share trip</span></div>
+<div class="bc-card bc-flight">
+<div class="bc-fl-no"><small>Flight</small><b>V218</b></div>
+<div class="bc-fl-ends"><span><small>Westhaven · WHV</small><b>15:05</b></span><span class="bc-fl-line"><i></i><span class="bc-fl-plane"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5 4 11l1.5-1.5 7 1 4-4.5a1.8 1.8 0 0 1 2.5 2.5l-4.5 4 1 7L14 21l-2.5-6.5L8 18v2.5L6.5 21 5 17.5 1.5 16 3 14.5h2.5z"></path></svg></span></span><span><small>Northport · NPT</small><b>18:24</b></span></div>
+<div class="bc-fl-st"><span class="bc-ok"><i class="bc-dot"></i>Arrived</span><small>3 h 19 m · on time</small></div>
+<dl class="bc-kv bc-fl-kv"><div><dt>Gate</dt><dd>B14</dd></div><div><dt>Seat</dt><dd>14A</dd></div><div><dt>Terminal</dt><dd>2</dd></div><div><dt>Northport</dt><dd>4°C · rain</dd></div></dl>
+</div>
+<div class="bc-card bc-bagc">
+<figure class="bc-photo"><img src="../assets/bag-hero.jpg" alt="Grey spinner suitcase with a lime strap" draggable="false"><span class="bc-tag is-on-photo"><i></i>BG418</span></figure>
+<div class="bc-bag-b">
+<div class="bc-bag-id"><span><small>Checked bag</small><b>BG418</b></span><small>Grey spinner · 23.4 kg · Lime strap</small></div>
+<div class="bc-bag-belt"><small>Belt</small><span class="bc-belt-big" data-belt-big><b>6</b></span></div>
+<div class="bc-bag-eta"><small>On the belt</small><b data-eta>18:46</b><span data-eta-s>Hall B · north end</span></div>
+</div>
+<div class="bc-toast" data-toast role="button" tabindex="0" aria-label="Open: belt changed to 8">
+<span class="bc-toast-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3z"></path><path d="M12 10v4M12 17h.01"></path></svg></span>
+<span class="bc-toast-t"><b>Belt changed</b><small>BG418 now on Belt 8 · 18:42</small></span>
+<span class="bc-toast-n"><s>6</s><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"></path></svg><b>8</b></span>
+</div>
+</div>
+<div class="bc-card bc-hallc">
+<div class="bc-ch"><div><h2>Reclaim · Hall B</h2><p>Belts 5–8 · your bag is marked</p></div><span class="bc-pill is-lime"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="7" width="13" height="13" rx="2.5"></rect><path d="M9.5 7V4.5h5V7M9 11v5M15 11v5"></path></svg>1 bag</span></div>
+<div class="bc-hall" style="width:352px;height:213px"><svg class="bc-hall-svg" viewBox="0 0 760 460" preserveAspectRatio="none" aria-hidden="true">
+<rect class="bc-floor" x="20" y="20" width="720" height="420" rx="22"></rect>
+<g class="bc-fl"><path d="M60 20V440"></path><path d="M100 20V440"></path><path d="M140 20V440"></path><path d="M180 20V440"></path><path d="M220 20V440"></path><path d="M260 20V440"></path><path d="M300 20V440"></path><path d="M340 20V440"></path><path d="M380 20V440"></path><path d="M420 20V440"></path><path d="M460 20V440"></path><path d="M500 20V440"></path><path d="M540 20V440"></path><path d="M580 20V440"></path><path d="M620 20V440"></path><path d="M660 20V440"></path><path d="M700 20V440"></path><path d="M740 20V440"></path><path d="M20 60H740"></path><path d="M20 100H740"></path><path d="M20 140H740"></path><path d="M20 180H740"></path><path d="M20 220H740"></path><path d="M20 260H740"></path><path d="M20 300H740"></path><path d="M20 340H740"></path><path d="M20 380H740"></path><path d="M20 420H740"></path></g>
+<rect class="bc-air" x="20" y="20" width="720" height="44" rx="22"></rect><rect class="bc-air" x="20" y="42" width="720" height="22"></rect>
+<text class="bc-lab is-air" x="40" y="47">AIRSIDE · SORT B</text>
+<rect class="bc-room" x="612" y="96" width="110" height="64" rx="10"></rect><text class="bc-lab is-c" x="667" y="133">Lifts</text>
+<rect class="bc-room" x="612" y="176" width="110" height="64" rx="10"></rect><text class="bc-lab is-c" x="667" y="206">Lost &amp;</text><text class="bc-lab is-c" x="667" y="222">found</text>
+<rect class="bc-room" x="612" y="256" width="110" height="52" rx="10"></rect><text class="bc-lab is-c" x="667" y="287">Café</text>
+<path class="bc-wall" d="M20 372H44M84 372H600M740 352V440"></path>
+<text class="bc-lab" x="46" y="432">Passport control</text>
+<text class="bc-lab is-c" x="690" y="344">Exit</text>
+<g class="bc-belt" data-belt="5">
+<path class="bc-chute" d="M170 64V110"></path>
+<rect class="bc-belt-o" x="140" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="156" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="170" y="210">5</text>
+<text class="bc-belt-f" x="170" y="326">V112</text>
+</g><g class="bc-belt is-mine" data-belt="6">
+<path class="bc-chute" d="M290 64V110"></path>
+<rect class="bc-belt-o" x="260" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="276" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="290" y="210">6</text>
+<text class="bc-belt-f" x="290" y="326">V218</text>
+</g><g class="bc-belt" data-belt="7">
+<path class="bc-chute" d="M410 64V110"></path>
+<rect class="bc-belt-o" x="380" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="396" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="410" y="210">7</text>
+<text class="bc-belt-f" x="410" y="326">V530</text>
+</g><g class="bc-belt" data-belt="8">
+<path class="bc-chute" d="M530 64V110"></path>
+<rect class="bc-belt-o" x="500" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="516" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="530" y="210">8</text>
+<text class="bc-belt-f" x="530" y="326">V440</text>
+</g>
+<path class="bc-r-old" d="M64 404 H290 V306"></path>
+<g class="bc-meet"><circle cx="650" cy="392" r="15"></circle><circle cx="650" cy="392" r="5"></circle></g>
+<text class="bc-lab is-m" x="628" y="368">M3</text>
+<circle class="bc-entry" cx="64" cy="404" r="7"></circle>
+</svg><span class="bc-bagm" style="left:38.158%;top:26.957%" data-bagm><i></i><b>BG418</b></span></div>
+<div class="bc-bchips"><span class="bc-bchip" data-bchip="5"><b>5</b>V112</span><span class="bc-bchip is-mine" data-bchip="6"><b>6</b>V218</span><span class="bc-bchip" data-bchip="7"><b>7</b>V530</span><span class="bc-bchip" data-bchip="8"><b>8</b>V440</span></div>
+<figure class="bc-hallph"><img src="../assets/hall.jpg" alt="" draggable="false"><figcaption>Hall B now · 4 belts running</figcaption></figure>
+</div>
+<div class="bc-card bc-evc">
+<div class="bc-ch"><div><h2>Trip events</h2><p>Updated live</p></div></div>
+<ol class="bc-evs"><li class="bc-ev is-amber is-new"><time>18:42</time><i></i><span><b>Belt changed · 6 → 8</b><small>Belt 6 paused · bags move on</small></span></li><li class="bc-ev"><time>18:38</time><i></i><span><b>Assigned to Belt 6</b><small>Hall B</small></span></li><li class="bc-ev"><time>18:36</time><i></i><span><b>Off aircraft</b><small>Sort B · scanned</small></span></li><li class="bc-ev"><time>18:31</time><i></i><span><b>At gate B14</b><small>Terminal 2</small></span></li><li class="bc-ev"><time>18:24</time><i></i><span><b>Landed</b><small>Northport · runway 27</small></span></li><li class="bc-ev"><time>14:40</time><i></i><span><b>Loaded</b><small>V218 · hold 2</small></span></li><li class="bc-ev"><time>13:42</time><i></i><span><b>Checked in</b><small>Westhaven T1 · bag drop 4</small></span></li></ol>
+</div>
+</section>
+<section class="bc-view bc-bagg" aria-label="Baggage" data-v="baggage" data-state="live">
+<div class="bc-vh"><div><h1>Baggage</h1><p>Hall B · V218 bags · reclaim from 18:24</p></div><span class="bc-key is-amber"><i></i>Belt changed</span><span class="bc-key is-route"><i></i>Your route</span><span class="bc-key is-lime"><i></i>BG418</span></div>
+<div class="bc-card bc-mapc">
+<div class="bc-ch"><div><h2>Hall B · Reclaim</h2><p>You are at passport control · bag on Belt 8</p></div><span class="bc-pill is-amber"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3z"></path><path d="M12 10v4M12 17h.01"></path></svg>Redirected</span></div>
+<div class="bc-hall" style="width:684px;height:414px"><svg class="bc-hall-svg" viewBox="0 0 760 460" preserveAspectRatio="none" aria-hidden="true">
+<rect class="bc-floor" x="20" y="20" width="720" height="420" rx="22"></rect>
+<g class="bc-fl"><path d="M60 20V440"></path><path d="M100 20V440"></path><path d="M140 20V440"></path><path d="M180 20V440"></path><path d="M220 20V440"></path><path d="M260 20V440"></path><path d="M300 20V440"></path><path d="M340 20V440"></path><path d="M380 20V440"></path><path d="M420 20V440"></path><path d="M460 20V440"></path><path d="M500 20V440"></path><path d="M540 20V440"></path><path d="M580 20V440"></path><path d="M620 20V440"></path><path d="M660 20V440"></path><path d="M700 20V440"></path><path d="M740 20V440"></path><path d="M20 60H740"></path><path d="M20 100H740"></path><path d="M20 140H740"></path><path d="M20 180H740"></path><path d="M20 220H740"></path><path d="M20 260H740"></path><path d="M20 300H740"></path><path d="M20 340H740"></path><path d="M20 380H740"></path><path d="M20 420H740"></path></g>
+<rect class="bc-air" x="20" y="20" width="720" height="44" rx="22"></rect><rect class="bc-air" x="20" y="42" width="720" height="22"></rect>
+<text class="bc-lab is-air" x="40" y="47">AIRSIDE · SORT B</text>
+<rect class="bc-room" x="612" y="96" width="110" height="64" rx="10"></rect><text class="bc-lab is-c" x="667" y="133">Lifts</text>
+<rect class="bc-room" x="612" y="176" width="110" height="64" rx="10"></rect><text class="bc-lab is-c" x="667" y="206">Lost &amp;</text><text class="bc-lab is-c" x="667" y="222">found</text>
+<rect class="bc-room" x="612" y="256" width="110" height="52" rx="10"></rect><text class="bc-lab is-c" x="667" y="287">Café</text>
+<path class="bc-wall" d="M20 372H44M84 372H600M740 352V440"></path>
+<text class="bc-lab" x="46" y="432">Passport control</text>
+<text class="bc-lab is-c" x="690" y="344">Exit</text>
+<g class="bc-belt" data-belt="5">
+<path class="bc-chute" d="M170 64V110"></path>
+<rect class="bc-belt-o" x="140" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="156" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="170" y="210">5</text>
+<text class="bc-belt-f" x="170" y="326">V112</text>
+</g><g class="bc-belt is-off" data-belt="6">
+<path class="bc-chute" d="M290 64V110"></path>
+<rect class="bc-belt-o" x="260" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="276" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="290" y="210">6</text>
+<text class="bc-belt-f" x="290" y="326">V218</text>
+</g><g class="bc-belt" data-belt="7">
+<path class="bc-chute" d="M410 64V110"></path>
+<rect class="bc-belt-o" x="380" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="396" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="410" y="210">7</text>
+<text class="bc-belt-f" x="410" y="326">V530</text>
+</g><g class="bc-belt is-new" data-belt="8">
+<path class="bc-chute" d="M530 64V110"></path>
+<rect class="bc-belt-o" x="500" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="516" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="530" y="210">8</text>
+<text class="bc-belt-f" x="530" y="326">V440 · V218</text>
+</g>
+<path class="bc-r-old is-closed" d="M64 404 H290 V306"></path><path class="bc-r-new" d="M64 404 H440 V205 H494" pathLength="1"></path><circle class="bc-r-end" cx="494" cy="205" r="6"></circle>
+<g class="bc-meet is-on"><circle cx="650" cy="392" r="15"></circle><circle cx="650" cy="392" r="5"></circle></g>
+<text class="bc-lab is-m" x="628" y="368">M3</text>
+<circle class="bc-entry" cx="64" cy="404" r="7"></circle>
+</svg><span class="bc-bagm" style="left:69.737%;top:24.348%" data-bagm><i></i><b>BG418</b></span><span class="bc-mem" style="left:8.421%;top:87.826%" data-mem><img class="bc-ava" src="../assets/mina.jpg" alt="Mina Park" draggable="false"></span></div>
+<div class="bc-mapf"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"></circle><path d="m10 21 2-6 3 2.5V21M7.5 12l2.5-4.5 4 1 2 3.5 2.5 1M10 7.5 9 13"></path></svg><b data-walk>100 m to Belt 6 · closed</b></span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20.5V4.5A1 1 0 0 1 6 3.5h9a1 1 0 0 1 1 1v16M3 20.5h18M12.5 12h.01"></path></svg>Exit after customs · green lane</span><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Meeting point M3 by the exit</span></div>
+<div class="bc-btiles"><span class="bc-bt"><small>Belt 5</small><b>V112</b><i>Last bags · 2 min</i></span><span class="bc-bt is-off"><small>Belt 6</small><b>Paused</b><i>Bags moved to 8</i></span><span class="bc-bt"><small>Belt 7</small><b>V530</b><i>Starts 18:50</i></span><span class="bc-bt is-new"><small>Belt 8</small><b>V440 · V218</b><i>BG418 · 18:47</i></span></div>
+</div>
+<div class="bc-colr">
+<div class="bc-card bc-warn">
+<div class="bc-warn-h"><span class="bc-warn-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 21 19.5H3z"></path><path d="M12 10v4M12 17h.01"></path></svg></span><div><b>BG418 moved to Belt 8</b><small>Redirected at 18:42 · Belt 6 paused</small></div></div>
+<div class="bc-warn-n"><span><small>Was</small><s>6</s></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"></path></svg><span><small>Now</small><b>8</b></span><span class="bc-warn-eta"><small>On belt</small><b>18:47</b></span></div>
+</div>
+<div class="bc-card bc-routes">
+<div class="bc-ch"><div><h2>Walking route</h2><p>From passport control</p></div></div>
+<div class="bc-ropt is-best"><span class="bc-ropt-i"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"></circle><path d="m10 21 2-6 3 2.5V21M7.5 12l2.5-4.5 4 1 2 3.5 2.5 1M10 7.5 9 13"></path></svg></span><span><b>Belt 8 route</b><small>190 m · 3 min · 2 turns</small></span><em>Fastest</em></div>
+<div class="bc-ropt"><span class="bc-ropt-i"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"></rect><path d="m9 9.5 2-2.5 2 2.5M9 14.5l2 2.5 2-2.5" transform="translate(1 0)"></path></svg></span><span><b>Step-free via lifts</b><small>240 m · 4 min</small></span></div>
+<div class="bc-ropt is-closed"><span class="bc-ropt-i"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span><b>Belt 6 route</b><small>100 m · belt paused</small></span></div>
+<button class="bc-primary" data-use><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"></circle><path d="m10 21 2-6 3 2.5V21M7.5 12l2.5-4.5 4 1 2 3.5 2.5 1M10 7.5 9 13"></path></svg><span data-use-t>Use Belt 8 route</span></button>
+</div>
+<div class="bc-card bc-bagmini">
+<img src="../assets/bag-belt.jpg" alt="" draggable="false">
+<span><b>BG418</b><small>Grey spinner · 23.4 kg</small></span>
+<span class="bc-bm-r"><small>Belt 8</small><b>18:47</b></span>
+</div>
+</div>
+<div class="bc-scrim" data-scrim></div>
+<div class="bc-modal bc-confirm" role="dialog" aria-label="Confirm walking route" data-modal="confirm">
+<div class="bc-mh"><span class="bc-mh-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"></circle><path d="m10 21 2-6 3 2.5V21M7.5 12l2.5-4.5 4 1 2 3.5 2.5 1M10 7.5 9 13"></path></svg></span><div><b>Use Belt 8 route?</b><small>Your walking route · BG418 stays tagged</small></div></div>
+<div class="bc-mroute">
+<span><i class="bc-mr-dot"></i><span><small>From</small><b>Passport control</b></span></span>
+<span><i class="bc-mr-dot is-end"></i><span><small>To</small><b>Belt 8 · pickup side</b></span></span>
+</div>
+<dl class="bc-kv bc-mkv"><div><dt>Walk</dt><dd>190 m</dd></div><div><dt>Time</dt><dd>3 min</dd></div><div><dt>Turns</dt><dd>2</dd></div><div><dt>Was</dt><dd><s>Belt 6 · 100 m</s></dd></div></dl>
+<div class="bc-mbtn"><span class="bc-ghost">Cancel</span><button class="bc-primary" data-confirm><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Confirm route</button></div>
+<div class="bc-stamp" data-stamp><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Route updated</span></div>
+</div>
+</section>
+<section class="bc-view bc-det" aria-label="Bag details" data-v="details" data-state="live">
+<div class="bc-vh"><div><h1>Bag details</h1><p>BG418 · V218 WHV → NPT · checked in 13:42</p></div><span class="bc-ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17h.01"></path></svg>Report a problem</span></div>
+<div class="bc-card bc-dphoto">
+<figure class="bc-photo is-tall"><img src="../assets/bag-hero.jpg" alt="Grey spinner suitcase with a lime strap" draggable="false"><span class="bc-tag is-on-photo"><i></i>BG418</span><span class="bc-shared" data-shared><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Meeting point shared</span></figure>
+<dl class="bc-kv bc-dkv"><div><dt>Tag</dt><dd>BG418</dd></div><div><dt>Weight</dt><dd>23.4 kg</dd></div><div><dt>Flight</dt><dd>V218</dd></div><div><dt>Scanned</dt><dd>18:36 · Sort B</dd></div><div><dt>Previous belt</dt><dd><s>6</s></dd></div><div><dt>Belt now</dt><dd class="is-amber">8</dd></div></dl>
+</div>
+<div class="bc-card bc-journal">
+<div class="bc-ch"><div><h2>Bag journal</h2><p>Every scan of BG418</p></div><span class="bc-pill">7 scans · 1 expected</span></div>
+<ol class="bc-jrs"><li class="bc-jr is-next"><time>18:47</time><i></i><span><b>On Belt 8</b><small>Expected · pickup side</small></span></li><li class="bc-jr is-amber" data-redirect><time>18:42</time><i></i><span><b>Redirected · 18:42</b><small>Belt 6 → Belt 8 · Belt 6 paused · bags move on</small></span><em class=bc-jr-dot>8</em></li><li class="bc-jr"><time>18:38</time><i></i><span><b>Assigned to Belt 6</b><small>Hall B</small></span></li><li class="bc-jr"><time>18:36</time><i></i><span><b>Off aircraft</b><small>Sort B · scanned</small></span></li><li class="bc-jr"><time>14:40</time><i></i><span><b>Loaded</b><small>V218 · hold 2</small></span></li><li class="bc-jr"><time>14:22</time><i></i><span><b>To aircraft</b><small>Cart 12 · stand 31</small></span></li><li class="bc-jr"><time>13:58</time><i></i><span><b>Screened</b><small>Hold baggage · cleared</small></span></li><li class="bc-jr"><time>13:42</time><i></i><span><b>Checked in</b><small>Westhaven T1 · bag drop 4</small></span></li></ol>
+</div>
+<div class="bc-colr">
+<div class="bc-card bc-broute">
+<div class="bc-ch"><div><h2>Bag route</h2><p>Sort B to your belt</p></div></div>
+<div class="bc-nodes" data-nodes>
+<span class="bc-node"><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"></path></svg></i><b>Sort B</b><small>18:36</small></span><span class="bc-nl"></span>
+<span class="bc-node is-old"><i>6</i><b>Belt 6</b><small>paused</small></span><span class="bc-nl is-amber"></span>
+<span class="bc-node is-new" data-node8><i>8</i><b>Belt 8</b><small>18:47</small></span>
+</div>
+</div>
+<div class="bc-card bc-sharec">
+<div class="bc-ch"><div><h2>Meeting point</h2><p>Pillar M3 · by the exit</p></div></div>
+<figure class="bc-meetph"><img src="../assets/meeting.jpg" alt="Round bench at pillar M3" draggable="false"></figure>
+<span class="bc-meet-who"><img class="bc-ava" src="../assets/alex.jpg" alt="Alex Park" draggable="false"><span><b>Alex Park</b><small>Waiting · 6 min from Belt 8</small></span></span>
+<button class="bc-primary is-route" data-share-open><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="18.5" r="2.5"></circle><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4"></path></svg>Share meeting point</button>
+</div>
+</div>
+<div class="bc-scrim" data-scrim></div>
+<div class="bc-modal bc-share" role="dialog" aria-label="Share meeting point" data-modal="share">
+<div class="bc-mh"><span class="bc-mh-i is-route"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span><div><b>Share meeting point</b><small>Alex sees your belt, your walk and pillar M3</small></div><span class="bc-x"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span></div>
+<div class="bc-hall is-preview" style="width:436px;height:264px"><svg class="bc-hall-svg" viewBox="0 0 760 460" preserveAspectRatio="none" aria-hidden="true">
+<rect class="bc-floor" x="20" y="20" width="720" height="420" rx="22"></rect>
+<g class="bc-fl"><path d="M60 20V440"></path><path d="M100 20V440"></path><path d="M140 20V440"></path><path d="M180 20V440"></path><path d="M220 20V440"></path><path d="M260 20V440"></path><path d="M300 20V440"></path><path d="M340 20V440"></path><path d="M380 20V440"></path><path d="M420 20V440"></path><path d="M460 20V440"></path><path d="M500 20V440"></path><path d="M540 20V440"></path><path d="M580 20V440"></path><path d="M620 20V440"></path><path d="M660 20V440"></path><path d="M700 20V440"></path><path d="M740 20V440"></path><path d="M20 60H740"></path><path d="M20 100H740"></path><path d="M20 140H740"></path><path d="M20 180H740"></path><path d="M20 220H740"></path><path d="M20 260H740"></path><path d="M20 300H740"></path><path d="M20 340H740"></path><path d="M20 380H740"></path><path d="M20 420H740"></path></g>
+<rect class="bc-air" x="20" y="20" width="720" height="44" rx="22"></rect><rect class="bc-air" x="20" y="42" width="720" height="22"></rect>
+<text class="bc-lab is-air" x="40" y="47">AIRSIDE · SORT B</text>
+<rect class="bc-room" x="612" y="96" width="110" height="64" rx="10"></rect><text class="bc-lab is-c" x="667" y="133">Lifts</text>
+<rect class="bc-room" x="612" y="176" width="110" height="64" rx="10"></rect><text class="bc-lab is-c" x="667" y="206">Lost &amp;</text><text class="bc-lab is-c" x="667" y="222">found</text>
+<rect class="bc-room" x="612" y="256" width="110" height="52" rx="10"></rect><text class="bc-lab is-c" x="667" y="287">Café</text>
+<path class="bc-wall" d="M20 372H44M84 372H600M740 352V440"></path>
+<text class="bc-lab" x="46" y="432">Passport control</text>
+<text class="bc-lab is-c" x="690" y="344">Exit</text>
+<g class="bc-belt" data-belt="5">
+<path class="bc-chute" d="M170 64V110"></path>
+<rect class="bc-belt-o" x="140" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="156" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="170" y="210">5</text>
+<text class="bc-belt-f" x="170" y="326">V112</text>
+</g><g class="bc-belt is-off" data-belt="6">
+<path class="bc-chute" d="M290 64V110"></path>
+<rect class="bc-belt-o" x="260" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="276" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="290" y="210">6</text>
+<text class="bc-belt-f" x="290" y="326">V218</text>
+</g><g class="bc-belt" data-belt="7">
+<path class="bc-chute" d="M410 64V110"></path>
+<rect class="bc-belt-o" x="380" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="396" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="410" y="210">7</text>
+<text class="bc-belt-f" x="410" y="326">V530</text>
+</g><g class="bc-belt is-new" data-belt="8">
+<path class="bc-chute" d="M530 64V110"></path>
+<rect class="bc-belt-o" x="500" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="516" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="530" y="210">8</text>
+<text class="bc-belt-f" x="530" y="326">V440 · V218</text>
+</g>
+<path class="bc-r-new" d="M64 404 H440 V205 H494" pathLength="1"></path><circle class="bc-r-end" cx="494" cy="205" r="6"></circle>
+<g class="bc-meet is-on"><circle cx="650" cy="392" r="15"></circle><circle cx="650" cy="392" r="5"></circle></g>
+<text class="bc-lab is-m" x="628" y="368">M3</text>
+<circle class="bc-entry" cx="64" cy="404" r="7"></circle>
+</svg><span class="bc-bagm" style="left:66.316%;top:44.565%" data-bagm><i></i><b>BG418</b></span><span class="bc-mem" style="left:57.895%;top:65.217%" data-mem><img class="bc-ava" src="../assets/mina.jpg" alt="Mina Park" draggable="false"></span><span class="bc-meetl" style="left:85.526%;top:80.435%"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>Meet here · M3</span></div>
+<div class="bc-sh-to"><small>Send to</small><span class="bc-sh-who is-on"><img class="bc-ava" src="../assets/alex.jpg" alt="Alex Park" draggable="false"><span><b>Alex Park</b><small>Waiting in Arrivals</small></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span class="bc-sh-who"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3.2 3.2 0 0 1 0 6.3M17.5 14.2A5.5 5.5 0 0 1 20.5 19"></path></svg><span><b>Add people</b><small>Link or contact</small></span></span></div>
+<ul class="bc-tg">
+<li class="" data-toggle="belt"><span><b>Show my belt on the map</b><small>Belt 8 · pickup side</small></span><i class="bc-sw"></i></li>
+<li class="is-on"><span><b>Live location until pickup</b><small>Stops when you leave Hall B</small></span><i class="bc-sw"></i></li>
+<li><span><b>Include bag tag</b><small>BG418 · grey spinner</small></span><i class="bc-sw"></i></li>
+</ul>
+<div class="bc-mbtn"><span class="bc-ghost"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"></rect><path d="M15.5 8.5V6A1.5 1.5 0 0 0 14 4.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"></path></svg>Copy link</span><button class="bc-primary is-route" data-send><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="18.5" r="2.5"></circle><path d="m8.3 10.8 7.4-4M8.3 13.2l7.4 4"></path></svg>Share with Alex</button></div>
+</div>
+</section>
+<section class="bc-view bc-live" aria-label="Live tracking" data-v="live" data-state="live">
+<div class="bc-vh"><div><h1>Live tracking</h1><p>Hall B · you, BG418 and Alex on one map</p></div><span class="bc-pill is-route"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Shared with Alex</span><span class="bc-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"></circle><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"></path></svg>Live · 2 s</span></div>
+<div class="bc-card bc-lmap">
+<div class="bc-hall" style="width:724px;height:438px"><svg class="bc-hall-svg" viewBox="0 0 760 460" preserveAspectRatio="none" aria-hidden="true">
+<rect class="bc-floor" x="20" y="20" width="720" height="420" rx="22"></rect>
+<g class="bc-fl"><path d="M60 20V440"></path><path d="M100 20V440"></path><path d="M140 20V440"></path><path d="M180 20V440"></path><path d="M220 20V440"></path><path d="M260 20V440"></path><path d="M300 20V440"></path><path d="M340 20V440"></path><path d="M380 20V440"></path><path d="M420 20V440"></path><path d="M460 20V440"></path><path d="M500 20V440"></path><path d="M540 20V440"></path><path d="M580 20V440"></path><path d="M620 20V440"></path><path d="M660 20V440"></path><path d="M700 20V440"></path><path d="M740 20V440"></path><path d="M20 60H740"></path><path d="M20 100H740"></path><path d="M20 140H740"></path><path d="M20 180H740"></path><path d="M20 220H740"></path><path d="M20 260H740"></path><path d="M20 300H740"></path><path d="M20 340H740"></path><path d="M20 380H740"></path><path d="M20 420H740"></path></g>
+<rect class="bc-air" x="20" y="20" width="720" height="44" rx="22"></rect><rect class="bc-air" x="20" y="42" width="720" height="22"></rect>
+<text class="bc-lab is-air" x="40" y="47">AIRSIDE · SORT B</text>
+<rect class="bc-room" x="612" y="96" width="110" height="64" rx="10"></rect><text class="bc-lab is-c" x="667" y="133">Lifts</text>
+<rect class="bc-room" x="612" y="176" width="110" height="64" rx="10"></rect><text class="bc-lab is-c" x="667" y="206">Lost &amp;</text><text class="bc-lab is-c" x="667" y="222">found</text>
+<rect class="bc-room" x="612" y="256" width="110" height="52" rx="10"></rect><text class="bc-lab is-c" x="667" y="287">Café</text>
+<path class="bc-wall" d="M20 372H44M84 372H600M740 352V440"></path>
+<text class="bc-lab" x="46" y="432">Passport control</text>
+<text class="bc-lab is-c" x="690" y="344">Exit</text>
+<g class="bc-belt" data-belt="5">
+<path class="bc-chute" d="M170 64V110"></path>
+<rect class="bc-belt-o" x="140" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="156" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="170" y="210">5</text>
+<text class="bc-belt-f" x="170" y="326">V112</text>
+</g><g class="bc-belt is-off" data-belt="6">
+<path class="bc-chute" d="M290 64V110"></path>
+<rect class="bc-belt-o" x="260" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="276" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="290" y="210">6</text>
+<text class="bc-belt-f" x="290" y="326">V218</text>
+</g><g class="bc-belt" data-belt="7">
+<path class="bc-chute" d="M410 64V110"></path>
+<rect class="bc-belt-o" x="380" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="396" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="410" y="210">7</text>
+<text class="bc-belt-f" x="410" y="326">V530</text>
+</g><g class="bc-belt is-new" data-belt="8">
+<path class="bc-chute" d="M530 64V110"></path>
+<rect class="bc-belt-o" x="500" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="516" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="530" y="210">8</text>
+<text class="bc-belt-f" x="530" y="326">V440 · V218</text>
+</g>
+<path class="bc-r-new" d="M64 404 H440 V205 H494" pathLength="1"></path><circle class="bc-r-end" cx="494" cy="205" r="6"></circle>
+<g class="bc-meet is-on"><circle cx="650" cy="392" r="15"></circle><circle cx="650" cy="392" r="5"></circle></g>
+<text class="bc-lab is-m" x="628" y="368">M3</text>
+<circle class="bc-entry" cx="64" cy="404" r="7"></circle>
+</svg><span class="bc-bagm" style="left:73.684%;top:46.522%" data-bagm><i></i><b>BG418</b></span><span class="bc-mem" style="left:57.895%;top:71.739%" data-mem><img class="bc-ava" src="../assets/mina.jpg" alt="Mina Park" draggable="false"></span><span class="bc-alexm" style="left:88.421%;top:84.783%"><img class="bc-ava" src="../assets/alex.jpg" alt="Alex Park" draggable="false"></span><button class="bc-beltbtn" data-focus8 aria-label="Focus Belt 8" style="left:64.474%;top:21.739%;width:10.526%;height:52.174%"></button></div>
+<div class="bc-mapf"><span><i class="bc-lg is-route"></i>You · <b data-me-d>60 m to Belt 8</b></span><span><i class="bc-lg is-lime"></i>BG418 · <b data-bag-d>on the belt</b></span><span><i class="bc-lg is-m"></i>Alex · pillar M3</span></div>
+<div class="bc-btiles is-3"><span class="bc-bt"><small>Your walk</small><b>190 m · 3 min</b><i>2 turns · from passport control</i></span><span class="bc-bt is-new"><small>Belt 8</small><b>14 bags out</b><i>V440 first · then V218</i></span><span class="bc-bt"><small>After pickup</small><b>Exit · 40 m</b><i>Customs green lane · M3</i></span></div>
+<div class="bc-beltbar"><span class="bc-bb-h"><b>Belt 8</b><small>Chute → pickup side · BG418</small></span><span class="bc-bb-track"><i class="bc-bb-fill" style="width:56%" data-bb></i><i class="bc-bb-tag" style="left:56%" data-bbt>BG418</i></span><span class="bc-bb-eta"><small>Arrives</small><b>18:47</b></span></div>
+</div>
+<div class="bc-colr">
+<div class="bc-card bc-lbag" data-lbag>
+<img src="../assets/bag-belt.jpg" alt="" draggable="false">
+<span><b>BG418</b><small data-lbag-s>Belt 8 · coming round</small></span>
+<span class="bc-lbag-r"><small>Belt</small><b>8</b></span>
+</div>
+<div class="bc-card bc-people">
+<span class="bc-meet-who"><img class="bc-ava" src="../assets/mina.jpg" alt="Mina Park" draggable="false"><span><b>You</b><small data-me-s>Walking · Belt 8 route</small></span><em data-me-m>60 m</em></span>
+<span class="bc-meet-who"><img class="bc-ava" src="../assets/alex.jpg" alt="Alex Park" draggable="false"><span><b>Alex Park</b><small>At pillar M3 · opened your link</small></span><em class="is-route">Shared</em></span>
+</div>
+<div class="bc-card bc-feed">
+<div class="bc-ch"><div><h2>Events</h2><p>BG418 and your route</p></div></div>
+<ol class="bc-evs"><li class="bc-ev is-lime is-pending"><time>18:47</time><i></i><span><b>On Belt 8</b><small>BG418 at the pickup side</small></span></li><li class="bc-ev"><time>18:44</time><i></i><span><b>Meeting point shared</b><small>With Alex Park · pillar M3</small></span></li><li class="bc-ev"><time>18:43</time><i></i><span><b>Route updated</b><small>Walking route to Belt 8 · 190 m</small></span></li><li class="bc-ev"><time>18:42</time><i></i><span><b>Belt changed · 6 → 8</b><small>Belt 6 paused · bags move on</small></span></li><li class="bc-ev"><time>18:38</time><i></i><span><b>Assigned to Belt 6</b><small>Hall B</small></span></li></ol>
+<div class="bc-linkp"><span class="bc-linkp-m"><div class="bc-hall" style="width:96px;height:58px"><svg class="bc-hall-svg" viewBox="0 0 760 460" preserveAspectRatio="none" aria-hidden="true">
+<rect class="bc-floor" x="20" y="20" width="720" height="420" rx="22"></rect>
+<g class="bc-fl"><path d="M60 20V440"></path><path d="M100 20V440"></path><path d="M140 20V440"></path><path d="M180 20V440"></path><path d="M220 20V440"></path><path d="M260 20V440"></path><path d="M300 20V440"></path><path d="M340 20V440"></path><path d="M380 20V440"></path><path d="M420 20V440"></path><path d="M460 20V440"></path><path d="M500 20V440"></path><path d="M540 20V440"></path><path d="M580 20V440"></path><path d="M620 20V440"></path><path d="M660 20V440"></path><path d="M700 20V440"></path><path d="M740 20V440"></path><path d="M20 60H740"></path><path d="M20 100H740"></path><path d="M20 140H740"></path><path d="M20 180H740"></path><path d="M20 220H740"></path><path d="M20 260H740"></path><path d="M20 300H740"></path><path d="M20 340H740"></path><path d="M20 380H740"></path><path d="M20 420H740"></path></g>
+<rect class="bc-air" x="20" y="20" width="720" height="44" rx="22"></rect><rect class="bc-air" x="20" y="42" width="720" height="22"></rect>
+
+<rect class="bc-room" x="612" y="96" width="110" height="64" rx="10"></rect>
+<rect class="bc-room" x="612" y="176" width="110" height="64" rx="10"></rect>
+<rect class="bc-room" x="612" y="256" width="110" height="52" rx="10"></rect>
+<path class="bc-wall" d="M20 372H44M84 372H600M740 352V440"></path>
+
+
+<g class="bc-belt" data-belt="5">
+<path class="bc-chute" d="M170 64V110"></path>
+<rect class="bc-belt-o" x="140" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="156" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="170" y="210">5</text>
+<text class="bc-belt-f" x="170" y="326">V112</text>
+</g><g class="bc-belt" data-belt="6">
+<path class="bc-chute" d="M290 64V110"></path>
+<rect class="bc-belt-o" x="260" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="276" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="290" y="210">6</text>
+<text class="bc-belt-f" x="290" y="326">V218</text>
+</g><g class="bc-belt" data-belt="7">
+<path class="bc-chute" d="M410 64V110"></path>
+<rect class="bc-belt-o" x="380" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="396" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="410" y="210">7</text>
+<text class="bc-belt-f" x="410" y="326">V530</text>
+</g><g class="bc-belt is-new" data-belt="8">
+<path class="bc-chute" d="M530 64V110"></path>
+<rect class="bc-belt-o" x="500" y="110" width="60" height="190" rx="30"></rect>
+<rect class="bc-belt-i" x="516" y="128" width="28" height="154" rx="14"></rect>
+<text class="bc-belt-n" x="530" y="210">8</text>
+<text class="bc-belt-f" x="530" y="326">V440 · V218</text>
+</g>
+<path class="bc-r-new" d="M64 404 H440 V205 H494" pathLength="1"></path><circle class="bc-r-end" cx="494" cy="205" r="6"></circle>
+<g class="bc-meet is-on"><circle cx="650" cy="392" r="15"></circle><circle cx="650" cy="392" r="5"></circle></g>
+
+<circle class="bc-entry" cx="64" cy="404" r="7"></circle>
+</svg></div></span><span><b>Meeting point shared</b><small>Pillar M3 · Belt 8 · Alex opened 18:45</small></span></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+// T87 VECTOR Bag Claim — the demo of the reel stage (T87BagClaim.html), short cut v2 (16.50 s, 990 frames; owner 20.12.2026: «Сократи»):
+// the airport redirects BG418 at 45 (the notice is open by 70); the notice is opened at 110 (6 → 8);
+// Baggage 240, "Use Belt 8 route" 300, "Confirm route" 370 (stamp, the window goes at 412, the path draws 424–490);
+// Live tracking 580, Belt 8 640, the bag comes round 670–808; Trips 900 starts over; from frame 960 the frame is frame 0.
+// Bag details and the share step stay in the app, not in the cut. The hand is in frame only while it works.
+// A click lands 70 ms before its frame. Camera keys live in _reels/T87/reel.json.
+const root = document.querySelector('.bc');
+const app = root.bc;
+app.manual = true;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const OUT_IN = [1478, 640], OUT_END = [1478, 420];
+const F = f => Math.round(f * 1000 / 60);
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: OUT_IN,
+  async demo(s) {
+    const t0 = performance.now() + (s.autoplay ? 35 : 0);   // the reel runner shoots frame 0 40 ms after the demo starts: count frames from frame 0
+    const left = f => Math.max(16, F(f) - (performance.now() - t0));
+    const to = async (target, f1, arc = .05) => s.move(typeof target === 'string' ? at(target) : target, Math.max(60, left(f1)), { arc });
+    const click = async (target, f, arc = .06) => { await to(target, f - 4.2, arc); await s.click(null, { hold: 70 }); };
+    s.cursor.set(...OUT_IN); s.cursor.hide();
+    // Trips: the redirect comes in by itself
+    s.later(() => app.redirect(), F(45) - 35);
+    await s.until(t0, F(62));
+    s.cursor.set(...OUT_IN);
+    await click(at('[data-toast] .bc-toast-t', 24, 4), 110, .06);              // frame 110: the notice opens — 6 → 8 on the card, Belt 8 on the plan
+    await to(OUT_IN, 156, .04); s.cursor.hide();                              // out while the camera holds 6 → 8
+    await s.until(t0, F(196));
+    s.cursor.set(...OUT_IN);
+    await click('[data-nav="baggage"]', 240, .07);                            // frame 240: Baggage
+    await click(at('[data-use]', 20, 2), 300, .05);                           // frame 300: the confirm window
+    await click(at('[data-confirm]', 16, 2), 370, .04);                       // frame 370: stamp; the window goes at 412, the path draws 424–490
+    await to(at('.bc-bagg [data-walk]', 80, 18), 460, .04);                   // reads 190 m · 3 min · 2 turns
+    await click('[data-nav="live"]', 580, .07);                               // frame 580: Live tracking
+    await click(at('[data-focus8]', 20, 10), 640, .04);                       // frame 640: Belt 8 holds a ring
+    await to(OUT_END, 690, .04); s.cursor.hide();
+    s.later(() => app.arrive(), Math.max(0, F(670) - (performance.now() - t0)));   // the bag comes round by the scene's clock: on the pickup side by 808
+    await s.until(t0, F(856));
+    s.cursor.set(...OUT_END);
+    await click('[data-nav="trips"]', 900, .07);                              // frame 900: Trips starts over
+    await to(OUT_IN, 950, .04); s.cursor.hide();                              // out by 950, Trips settled by ~940: from frame 960 the frame is frame 0
+    await s.until(t0, F(990));
+  },
+});
+</script>
+</body>
+</html>
